@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VRAK.</title>
+<meta name="description" content="Un lexique français-anglais vivant, avec exemples, écoute et quiz sans chrono. Gratuit, sans compte.">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VRAK.">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta property="og:title" content="VRAK. BY PAUL">
+<meta property="og:image" content="https://by-paul.github.io/vrak/icon-512.png">
+<meta property="og:description" content="Un lexique français-anglais vivant, avec quiz sans chrono.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="pg" id="trd"><div class="pw">
+  <div class="ptop"><span class="bk">VRAK<i>.</i><span class="brand">BY PAUL</span></span><button type="button" class="back" id="sGo">Sauvegarde</button></div>
+  <h1>Traduire</h1><p class="psub"></p>
+  <div class="inst" id="inst" hidden><div id="inT"></div><button type="button" id="inGo" hidden>Installer</button><button type="button" id="inX" aria-label="Masquer">✕</button></div>
+  <form class="comp" id="tComp">
+    <textarea id="tTxt" rows="2" maxlength="200" placeholder="Un mot ou une phrase, en anglais ou en français…" enterkeyhint="go" aria-label="Mot ou phrase à chercher ou à ajouter" autocapitalize="off"></textarea>
+    <div class="crow"><span class="auto">Déjà là : on te le montre. Sinon, tu l'ajoutes.</span><button class="add" id="tBtn" disabled>Chercher</button></div>
+  </form>
+  <button type="button" class="qzgo" id="qzGo"><b>Quiz</b><span>Teste-toi sur tes mots, sans chrono</span><i>Lancer ›</i></button>
+  <div class="ttabs" id="tTabs"></div>
+  <div id="tL"></div>
+  <p class="pfoot">« Acquis ✓ » range un mot d'un geste. Acquis : blocs de 20 mots, le plus récent en haut ; touche un bloc pour l'ouvrir en grand, touche hors des mots pour le refermer. Tes mots et ta progression restent sur cet appareil : pense au bouton « Sauvegarde ».</p>
+</div></main>
+<div class="qz" id="qz" hidden role="dialog" aria-label="Quiz de vocabulaire"><div class="qw" id="qzW"></div></div>
+<div class="ov" id="ovT" hidden>
+  <form class="sheet" id="tSheet" role="dialog" aria-labelledby="teH" novalidate>
+    <h3 id="teH">Mot</h3>
+    <p class="muted" id="teCom">Mot du lexique commun : tu peux le ranger, pas le modifier.</p>
+    <div class="row2" id="teNew"><a class="q" id="teGt" target="_blank" rel="noopener noreferrer" href="https://translate.google.com/">Voir la traduction sur Google ↗</a><button type="button" class="q" id="teSw">⇅ Inverser</button></div>
+    <div class="dtf"><label>Anglais<input id="teEn" maxlength="200" autocapitalize="off" autocomplete="off"></label></div>
+    <div class="dtf"><label>Français<input id="teFr" maxlength="200" autocapitalize="off" autocomplete="off"></label></div>
+    <div id="teExW" style="display:grid;gap:12px"><div class="dtf"><label>Exemple en anglais<input id="teEx" maxlength="240" autocomplete="off"></label></div>
+    <div class="dtf"><label>Exemple en français<input id="teExF" maxlength="240" autocomplete="off"></label></div></div>
+    <div class="chips" id="teLv"></div>
+    <div class="chips" id="teCat"></div>
+    <p class="err" id="teErr" role="alert" hidden></p>
+    <div class="acts">
+      <button type="button" class="rm" id="teDel">Supprimer</button>
+      <button type="button" class="c" id="teSp">🔊 Écouter</button>
+      <button type="button" id="teX">Fermer</button>
+      <button type="submit" class="k">Enregistrer</button>
+    </div>
+  </form>
+</div>
+<div class="ov" id="ovS" hidden>
+  <div class="sheet" role="dialog" aria-labelledby="sH">
+    <h3 id="sH">Sauvegarde</h3>
+    <p class="muted" id="sSt"></p>
+    <p style="margin:0">Tes mots et ta progression sont seulement sur cet appareil. La sauvegarde est un petit fichier à garder, ou à restaurer sur un autre téléphone ou ordinateur. Restaurer ajoute, sans rien effacer.</p>
+    <p class="muted" id="sMaj"></p>
+    <input type="file" id="sF" accept=".json,application/json" hidden>
+    <div class="acts"><button type="button" class="k" id="sOut">Sauvegarder</button><button type="button" class="c" id="sIn">Restaurer</button><button type="button" id="sX">Fermer</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden><span id="tMsg"></span><button id="tUndo" type="button">Annuler</button></div>
+<script src="mots.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
